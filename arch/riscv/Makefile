@@ -41,8 +41,8 @@ riscv-march-$(CONFIG_ARCH_RV32I)	:= rv32ima
 riscv-march-$(CONFIG_ARCH_RV64I)	:= rv64ima
 riscv-march-$(CONFIG_FPU)		:= $(riscv-march-y)fd
 riscv-march-$(CONFIG_RISCV_ISA_C)	:= $(riscv-march-y)c
-KBUILD_CFLAGS += -march=$(subst fd,,$(riscv-march-y))
-KBUILD_AFLAGS += -march=$(riscv-march-y)
+KBUILD_CFLAGS += -march=$(subst fd,,$(riscv-march-y))_zba_zbb_zbc_zbs_zicsr_zifencei
+KBUILD_AFLAGS += -march=$(riscv-march-y)_zba_zbb_zbc_zbs_zicsr_zifencei
 
 KBUILD_CFLAGS += -mno-save-restore
 KBUILD_CFLAGS += -DCONFIG_PAGE_OFFSET=$(CONFIG_PAGE_OFFSET)
